@@ -41,6 +41,9 @@ fn main() -> Result<(), Box<dyn Error>> {
             }
 
             let password = rpassword::prompt_password("Create a password: ")?;
+            if password.is_empty() {
+                return Err("The password cannot be empty.".into());
+            }
             let confirmation = rpassword::prompt_password("Type it again: ")?;
 
             if password != confirmation {
